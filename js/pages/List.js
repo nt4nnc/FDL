@@ -142,7 +142,7 @@ export default {
     }),  
     computed: {  
         level() {  
-            return this.list[this.selected][0];  
+            return this.list?.[this.selected]?.[0] ?? null;  
         },  
         video() {  
             if (!this.level.showcase) {  
@@ -158,8 +158,13 @@ export default {
     },  
     async mounted() {  
         // Hide loading spinner  
-        this.list = await fetchList();  
-        this.editors = await fetchEditors();  
+        try {
+            this.list = await fetchList();
+            this.editors = await fetchEditors();
+        } catch {
+            this.list = null;
+            this.editors = null;
+        }
   
         // Error handling  
         if (!this.list) {  
